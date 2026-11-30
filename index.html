@@ -321,6 +321,16 @@ footer{background:#f8f9f7;color:#596970;border-top:1px solid #e1e6e3}.footer-mar
 #productDetailsPage .thumbnail{flex:0 0 78px!important;width:78px!important;height:88px!important}
 #productDetailsPage .thumbnail.active{border:2px solid #f47b20!important}
 
+
+.coupon-checkout-box{margin:16px 0;padding:15px;background:#f8f9f7;border:1px solid #dce4e9;border-radius:10px}
+.coupon-checkout-box label{display:block;font-weight:800;color:#123b31;font-size:13px;margin-bottom:8px}
+.coupon-entry-row{display:flex;gap:8px}
+.coupon-entry-row input{flex:1;min-width:0;padding:12px;border:1px solid #cbd5de;border-radius:8px;background:#fff;color:#17232b;text-transform:uppercase}
+.coupon-entry-row button{padding:11px 15px;border:0;border-radius:8px;background:#174f8a;color:#fff;font-weight:700}
+.coupon-entry-row button:disabled{opacity:.6;cursor:not-allowed}
+.coupon-apply-message{font-size:12px;line-height:1.6;margin-top:8px;color:#174f8a}
+.coupon-apply-message.error{color:#b42318}
+
 </style>
 </head>
 <body>
@@ -448,6 +458,8 @@ footer{background:#f8f9f7;color:#596970;border-top:1px solid #e1e6e3}.footer-mar
 <div class="panel"><h2>আপনার অর্ডার</h2><div id="checkoutItems" class="summary-items"></div>
 <div class="summary-line"><span>পণ্যের মূল্য</span><strong>৳<span id="checkoutSubtotal">0</span></strong></div>
 <div class="summary-line"><span id="deliveryChargeLabel">ডেলিভারি চার্জ</span><strong>৳<span id="checkoutDelivery">জেলা নির্বাচন করুন</span></strong></div>
+<div class="coupon-checkout-box"><label for="checkoutCouponCode">Coupon / Offer Code</label><div class="coupon-entry-row"><input id="checkoutCouponCode" type="text" maxlength="40" placeholder="ENTER COUPON CODE" autocomplete="off" oninput="clearAppliedCouponPreview()"><button type="button" id="applyCouponButton" onclick="applyCheckoutCoupon()">Apply</button></div><p id="couponApplyMessage" class="coupon-apply-message" aria-live="polite">কুপন থাকলে এখানে কোড লিখে Apply করুন।</p></div>
+<div class="summary-line" id="checkoutDiscountRow" style="display:none"><span>Coupon Discount</span><strong>−৳<span id="checkoutDiscount">0</span></strong></div>
 <div class="summary-line total"><span>সর্বমোট</span><strong>৳<span id="checkoutTotal">0</span></strong></div>
 <div id="checkoutMessage" class="checkout-message"></div>
 <button type="submit" id="checkoutSubmit" class="btn checkout-submit">অর্ডার কনফার্ম করুন</button>
@@ -501,6 +513,8 @@ customer_support_number_2:'01745108935'
 };
 
 let currentReceipt=null;
+let appliedCoupon=null;
+let couponApplyBusy=false;
 let districtsLoaded=false;
 let districtsLoading=false;
 let selectedDeliveryCharge=null;
@@ -1412,13 +1426,67 @@ ${item.color?'রং: '+escapeHTML(item.color):''}
 </div>`).join('');
 
 const subtotal=getCartSubtotal();
+const couponCode=document.getElementById('checkoutCouponCode')?.value.trim().toUpperCase()||'';
+const couponIsCurrent=!!(appliedCoupon&&couponCode&&appliedCoupon.code===couponCode);
+const couponDiscount=couponIsCurrent?Number(appliedCoupon.discount||0):0;
+const freeShipping=couponIsCurrent&&appliedCoupon.free_shipping===true;
+const delivery=freeShipping?0:(selectedDeliveryCharge===null?null:Number(selectedDeliveryCharge));
 document.getElementById('checkoutSubtotal').textContent=money(subtotal);
-document.getElementById('checkoutDelivery').textContent=
-selectedDeliveryCharge===null?'জেলা নির্বাচন করুন':money(selectedDeliveryCharge);
+document.getElementById('checkoutDelivery').textContent=delivery===null?'জেলা নির্বাচন করুন':money(delivery);
 const chargeLabel=document.getElementById('deliveryChargeLabel');
 if(chargeLabel&&selectedDeliveryZone)chargeLabel.textContent=(selectedDeliveryZone==='inside_dhaka'?'Inside Dhaka':'Outside Dhaka')+' — Delivery Charge';
-document.getElementById('checkoutTotal').textContent=
-money(subtotal+(selectedDeliveryCharge||0));
+const discountRow=document.getElementById('checkoutDiscountRow');
+if(discountRow)discountRow.style.display=couponDiscount>0?'flex':'none';
+const discountEl=document.getElementById('checkoutDiscount');
+if(discountEl)discountEl.textContent=money(couponDiscount);
+document.getElementById('checkoutTotal').textContent=money(subtotal+(delivery||0)-couponDiscount);
+}
+
+function clearAppliedCouponPreview(){
+appliedCoupon=null;
+const message=document.getElementById('couponApplyMessage');
+if(message){message.textContent='কুপন কোড পরিবর্তন হয়েছে। নতুন কোড Apply করুন।';message.classList.remove('error')}
+updateCheckoutSummary();
+}
+
+async function applyCheckoutCoupon(){
+const input=document.getElementById('checkoutCouponCode');
+const button=document.getElementById('applyCouponButton');
+const message=document.getElementById('couponApplyMessage');
+const code=String(input?.value||'').trim().toUpperCase();
+if(!code){message.textContent='প্রথমে Coupon Code লিখুন।';message.classList.add('error');return}
+const phone=document.getElementById('customerPhone').value.trim();
+const districtSelect=document.getElementById('customerDistrict');
+const districtName=districtSelect?.options[districtSelect.selectedIndex]?.textContent.trim();
+if(!phone){message.textContent='কুপন যাচাই করতে আগে মোবাইল নম্বর লিখুন।';message.classList.add('error');document.getElementById('customerPhone').focus();return}
+if(!districtSelect?.value||!districtName){message.textContent='কুপন যাচাইয়ের আগে জেলা নির্বাচন করুন।';message.classList.add('error');return}
+if(!cart.length){message.textContent='আপনার কার্ট খালি।';message.classList.add('error');return}
+if(couponApplyBusy)return;
+couponApplyBusy=true;button.disabled=true;button.textContent='Checking...';message.classList.remove('error');message.textContent='কুপন যাচাই হচ্ছে...';
+try{
+const client=window.supabaseClient;
+if(!client?.functions)throw new Error('Supabase client is not available');
+const payload={
+action:'validate_coupon',
+couponCode:code,
+customerPhone:phone,
+city:districtName,
+items:cart.map(item=>({productId:String(item.id),quantity:Number(item.quantity),size:item.size||'',color:item.color||'',variationId:item.variation_id||null}))
+};
+const {data,error}=await client.functions.invoke('customer-order',{body:payload});
+if(error)throw await getUsefulFunctionError(error);
+if(!data?.success||!data.coupon)throw new Error(data?.message||data?.error||'Coupon could not be applied.');
+appliedCoupon=data.coupon;
+message.textContent=`${data.coupon.title||'Coupon applied'} — ${data.coupon.discount>0?'৳'+money(data.coupon.discount)+' discount':data.coupon.free_shipping?'Free delivery applied':'Offer applied'}${data.coupon.gift_details?.name?' · Gift: '+data.coupon.gift_details.name:''}`;
+updateCheckoutSummary();
+}catch(error){
+appliedCoupon=null;
+message.textContent='কুপন প্রয়োগ করা যায়নি: '+error.message;
+message.classList.add('error');
+updateCheckoutSummary();
+}finally{
+couponApplyBusy=false;button.disabled=false;button.textContent='Apply';
+}
 }
 
 function showCheckoutError(message){
@@ -1516,7 +1584,8 @@ dropbazarProductId:item.dropbazar_product_id||'',
 dropbazar_product_id:item.dropbazar_product_id||''
 })),
 
-customerNote:document.getElementById('customerNote').value.trim()||null
+customerNote:document.getElementById('customerNote').value.trim()||null,
+couponCode:document.getElementById('checkoutCouponCode')?.value.trim().toUpperCase()||null
 };
 
 submitButton.disabled=true;
@@ -1548,19 +1617,19 @@ customer_note:payload.customerNote,
 created_at:serverOrder.created_at||new Date().toISOString(),
 order_status:serverOrder.status||serverOrder.order_status||'new',
 discount:Number(serverOrder.discount||0),
-
-order_items:cart.map(item=>({
-product_name:item.name,
-image:item.image,
-size:item.size,
-color:item.color,
-quantity:Number(item.quantity),
-unit_price:Number(item.price),
-line_total:Number(item.price)*Number(item.quantity),
-variation_id:item.variation_id||null,
-supplier_sku:item.supplier_sku||'',
-supplier_product_url:item.supplier_product_url||'',
-dropbazar_product_id:item.dropbazar_product_id||''
+coupon_id:serverOrder.coupon_id||null,
+coupon_code:serverOrder.coupon_code||null,
+coupon_discount:Number(serverOrder.coupon_discount||serverOrder.discount||0),
+coupon_gift_details:serverOrder.coupon_gift_details||null,
+order_items:(Array.isArray(serverOrder.items)?serverOrder.items:[]).map(item=>({
+product_name:item.product_name,
+image:item.product_image||item.image||'',
+size:item.selected_size||item.size||'',
+color:item.selected_color||item.color||'',
+quantity:Number(item.quantity||0),
+unit_price:Number(item.unit_price||0),
+line_total:Number(item.unit_price||0)*Number(item.quantity||0),
+variation_id:item.variation_id||null
 }))
 };
 
@@ -1653,8 +1722,10 @@ document.getElementById('receiptDetails').innerHTML=`
 
 <div class="receipt-totals">
 <div class="summary-line"><span>পণ্যের মূল্য</span><strong>৳${money(order.subtotal)}</strong></div>
-<div class="summary-line"><span>ডেলিভারি চার্জ</span><strong>৳${money(order.delivery_charge)}</strong></div>
-<div class="summary-line"><span>ডিসকাউন্ট</span><strong>৳${money(order.discount)}</strong></div>
+<div class="summary-line"><span>${order.coupon_gift_details?.type==='free_shipping'?'ডেলিভারি চার্জ (কুপনের আগে)':'ডেলিভারি চার্জ'}</span><strong>৳${money(order.delivery_charge)}</strong></div>
+${order.coupon_code?`<div class="summary-line"><span>Coupon (${escapeHTML(order.coupon_code)})</span><strong>Applied</strong></div>`:''}
+${Number(order.coupon_discount||order.discount||0)>0?`<div class="summary-line"><span>Coupon Savings</span><strong>−৳${money(order.coupon_discount||order.discount)}</strong></div>`:''}
+${order.coupon_gift_details&&order.coupon_gift_details.type!=='free_shipping'?`<div class="summary-line"><span>Offer / Gift</span><strong>${escapeHTML(order.coupon_gift_details.name||order.coupon_gift_details.offer||order.coupon_gift_details.details||'Applied')}</strong></div>`:''}
 <div class="summary-line total"><span>সর্বমোট</span><strong>৳${money(order.total_amount)}</strong></div>
 </div>
 
