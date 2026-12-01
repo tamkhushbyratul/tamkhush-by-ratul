@@ -272,13 +272,106 @@ let note=key==='dropbazar_settings'?'<div class="notice warn">API Secret / Token
 return `<div class="settingsection ${i===0?'active':''}" id="setting_${i}"><div class="panel"><h2>${esc(d[0])}</h2>${note}<div class="grid">${htmlFields}</div>${['profile','password','permissions','backup'].includes(key)?'':`<button class="btn" onclick="saveSetting('${esc(key)}')">Save ${esc(d[0])}</button>`}${key==='profile'?'<button class="btn" onclick="saveAdminProfile()">Save Profile</button>':''}${key==='password'?'<button class="btn blue" onclick="changePassword()">Update Password</button>':''}</div></div>`}).join('');
 }
 function showSetting(name,button){activeSetting=name;document.querySelectorAll('.settingtab').forEach(x=>x.classList.remove('active'));button?.classList.add('active');let i=settingDefs.findIndex(x=>x[0]===name);document.querySelectorAll('.settingsection').forEach(x=>x.classList.remove('active'));$('setting_'+i)?.classList.add('active')}
-async function loadSettings(){if(!isOwner())return;buildSettingsUI();try{let {data,error}=await client.from('site_settings').select('setting_key,setting_value');if(error)throw error;settingsCache={};(data||[]).forEach(x=>settingsCache[x.setting_key]=x.setting_value||{});for(let d of settingDefs){let key=d[1],obj=settingsCache[key]||{};if(key==='profile'||key==='password'||key==='permissions'||key==='backup')continue;for(let j=2;j<d.length;j+=3){let k=d[j+1],type=d[j+2],el=$(`s_${key}_${k}`);if(!el)continue;if(type==='check')el.checked=!!obj[k];else el.value=obj[k]??''}}}catch(e){console.warn('Settings load:',e.message)}
-let {data:store,error:storeError}=await client.from('store_settings').select('*').order('id',{ascending:true}).limit(1).maybeSingle();if(!storeError){settingsRow=store;if(store){let contact=settingsCache.contact_settings||{};contact.whatsapp_order_number=store.whatsapp_order_number||contact.whatsapp_order_number;contact.customer_support_number_1=store.customer_support_number||contact.customer_support_number_1;contact.customer_support_number_2=store.customer_support_number_2||contact.customer_support_number_2;settingsCache.contact_settings=contact;for(let k of Object.keys(contact)){let el=$(`s_contact_settings_${k}`);if(el)el.value=contact[k]||''}}}
-try{let {data:pub}=await client.rpc('get_public_site_settings');let ds=pub?.delivery_settings||{};for(let [id,k,fallback] of [['s_delivery_settings_inside_dhaka_charge','inside_dhaka_charge',70],['s_delivery_settings_outside_dhaka_charge','outside_dhaka_charge',120]])if($(id)&&!$(id).value)$(id).value=ds[k]??fallback}catch(e){console.warn(e)}
+async function loadSettings(){
+if(!isOwner())return;
+buildSettingsUI();
+settingsCache={};
+try{
+ const {data,error}=await client.from('site_settings').select('setting_key,setting_value');
+ if(error)throw error;
+ (data||[]).forEach(row=>{settingsCache[row.setting_key]=row.setting_value&&typeof row.setting_value==='object'?row.setting_value:{};});
+}catch(e){
+ console.error('Settings load failed:',e);
+ notify('Settings load failed: '+(e.message||e));
 }
-async function saveSetting(key){if(!isOwner())return;if(!saveKeys.has(key)){notify('এই Settings key backend-এ অনুমোদিত নয়।');return}let d=settingDefs.find(x=>x[1]===key),obj={};for(let j=2;j<d.length;j+=3){let k=d[j+1],type=d[j+2],el=$(`s_${key}_${k}`);if(!el)continue;obj[k]=type==='check'?el.checked:type==='number'?Number(el.value||0):el.value}
-if(key==='contact_settings'){let payload={whatsapp_order_number:obj.whatsapp_order_number||'',customer_support_number:obj.customer_support_number_1||'',customer_support_number_2:obj.customer_support_number_2||''};let res=settingsRow?.id?await client.from('store_settings').update(payload).eq('id',settingsRow.id):await client.from('store_settings').insert(payload);if(res.error){notify(res.error.message);return}}
-try{let {error}=await client.rpc('save_site_setting',{p_setting_key:key,p_setting_value:obj});if(error)throw error;settingsCache[key]=obj;await logActivity('Updated settings',key);notify('Settings saved successfully')}catch(e){notify('Save failed: '+e.message)}}
+try{
+ const {data,error}=await client.from('store_settings').select('id,whatsapp_order_number,customer_support_number,customer_support_number_2,email,address').order('id',{ascending:true}).limit(1).maybeSingle();
+ if(error)throw error;
+ settingsRow=data||null;
+ if(settingsRow){
+  const contact={...(settingsCache.contact_settings||{})};
+  contact.whatsapp_order_number=settingsRow.whatsapp_order_number??contact.whatsapp_order_number??'';
+  contact.customer_support_number_1=settingsRow.customer_support_number??contact.customer_support_number_1??'';
+  contact.customer_support_number_2=settingsRow.customer_support_number_2??contact.customer_support_number_2??'';
+  contact.email=settingsRow.email??contact.email??'';
+  contact.address=settingsRow.address??contact.address??'';
+  settingsCache.contact_settings=contact;
+ }
+}catch(e){
+ console.warn('Store contact settings unavailable:',e.message||e);
+}
+for(const d of settingDefs){
+ const key=d[1],obj=settingsCache[key]||{};
+ if(['profile','password','permissions','backup'].includes(key))continue;
+ for(let j=2;j<d.length;j+=3){
+  const fieldKey=d[j+1],type=d[j+2],el=$(`s_${key}_${fieldKey}`);
+  if(!el)continue;
+  if(type==='check')el.checked=!!obj[fieldKey];
+  else el.value=obj[fieldKey]??'';
+ }
+}
+const delivery=settingsCache.delivery_settings||{};
+for(const [id,key,fallback] of [
+ ['s_delivery_settings_inside_dhaka_charge','inside_dhaka_charge',70],
+ ['s_delivery_settings_outside_dhaka_charge','outside_dhaka_charge',120]
+]){
+ const el=$(id);
+ if(el && (el.value===''||el.value===null))el.value=delivery[key]??fallback;
+}
+}
+async function saveSetting(key){
+ if(!isOwner())return;
+ if(!saveKeys.has(key)){notify('এই Settings key backend-এ অনুমোদিত নয়।');return;}
+ const d=settingDefs.find(x=>x[1]===key);
+ if(!d){notify('Settings section পাওয়া যায়নি।');return;}
+ const obj={};
+ for(let j=2;j<d.length;j+=3){
+  const fieldKey=d[j+1],type=d[j+2],el=$(`s_${key}_${fieldKey}`);
+  if(!el)continue;
+  if(type==='check')obj[fieldKey]=!!el.checked;
+  else if(type==='number'){
+   const value=el.value.trim();
+   const number=Number(value);
+   if(value!==''&&(!Number.isFinite(number)||number<0)){notify(`${d[j]} সঠিকভাবে লিখুন।`);el.focus();return;}
+   obj[fieldKey]=value===''?0:number;
+  }else obj[fieldKey]=el.value.trim();
+ }
+ try{
+  const {error}=await client.from('site_settings').upsert(
+   {setting_key:key,setting_value:obj,updated_at:new Date().toISOString()},
+   {onConflict:'setting_key'}
+  );
+  if(error)throw error;
+  settingsCache[key]=obj;
+  if(key==='contact_settings'){
+   const payload={
+    whatsapp_order_number:obj.whatsapp_order_number||'',
+    customer_support_number:obj.customer_support_number_1||'',
+    customer_support_number_2:obj.customer_support_number_2||'',
+    email:obj.email||'',
+    address:obj.address||''
+   };
+   let result;
+   if(settingsRow?.id){
+    result=await client.from('store_settings').update(payload).eq('id',settingsRow.id).select('id').maybeSingle();
+   }else{
+    result=await client.from('store_settings').insert(payload).select('id').maybeSingle();
+   }
+   if(result.error){
+    await logActivity('Updated settings',key);
+    notify('Contact settings site_settings-এ save হয়েছে, কিন্তু store_settings sync হয়নি: '+result.error.message);
+    return;
+   }
+   if(result.data?.id)settingsRow={...(settingsRow||{}),id:result.data.id,...payload};
+   else settingsRow={...(settingsRow||{}),...payload};
+  }
+  await logActivity('Updated settings',key);
+  notify('Settings saved successfully');
+ }catch(e){
+  console.error('Settings save failed:',e);
+  notify('Save failed: '+(e.message||e));
+ }
+}
 async function saveAdminProfile(){if(!isOwner())return;let name=$('s_profile_full_name')?.value?.trim();if(!name){notify('Name দিন');return}let {error}=await client.from('profiles').update({full_name:name}).eq('id',currentUser.id);if(error){notify(error.message);return}currentProfile.full_name=name;await logActivity('Updated admin profile',name);notify('Profile updated')}
 async function changePassword(){let el=$('s_password_new_password')||$('newPassword');let password=el?.value||'';if(password.length<6){notify('Password কমপক্ষে ৬ অক্ষর হতে হবে');return}let {error}=await client.auth.updateUser({password});if(error){notify(error.message);return}el.value='';notify('Password updated')}
 async function exportBackup(){try{let payload={exported_at:new Date().toISOString(),products,orders,product_variations:variations,settings:settingsCache};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TKR-dashboard-export.json';a.click();URL.revokeObjectURL(a.href);await logActivity('Exported dashboard data','JSON export')}catch(e){notify(e.message)}}
