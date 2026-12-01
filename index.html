@@ -331,7 +331,7 @@ footer{background:#f8f9f7;color:#596970;border-top:1px solid #e1e6e3}.footer-mar
 .coupon-apply-message{font-size:12px;line-height:1.6;margin-top:8px;color:#174f8a}
 .coupon-apply-message.error{color:#b42318}
 
-</style>
+.sale-price{color:#d96812;font-weight:800}.regular-price{color:#7b8790;font-size:.82em;font-weight:500;margin-left:7px}.detail-price .sale-price{font-size:1em}.detail-price .regular-price{font-size:.68em}</style>
 </head>
 <body>
 <header>
@@ -535,6 +535,16 @@ cart=Array.isArray(savedCart)?savedCart:[];
 
 function money(value){
 return Number(value||0).toLocaleString('en-BD');
+}
+function getProductSalePrice(product){
+const regular=Number(product?.selling_price||0);
+const discount=Number(product?.discount_price||0);
+return discount>0&&discount<regular?discount:regular;
+}
+function productPriceMarkup(product){
+const regular=Number(product?.selling_price||0);
+const sale=getProductSalePrice(product);
+return sale<regular?`<span class="sale-price">৳${money(sale)}</span> <del class="regular-price">৳${money(regular)}</del>`:`৳${money(regular)}`;
 }
 
 function escapeHTML(value){
@@ -753,6 +763,15 @@ const grid=document.getElementById('productGrid');
 try{
 if(!window.store)throw new Error('Store is not loaded');
 products=await window.store.getProducts();
+let cartChanged=false;
+cart=cart.map(item=>{
+const product=products.find(p=>String(p.id)===String(item.id));
+if(!product)return item;
+const currentPrice=getProductSalePrice(product);
+if(Number(item.price)!==currentPrice){cartChanged=true;return {...item,price:currentPrice};}
+return item;
+});
+if(cartChanged)saveCart();
 await loadHomepageVariationImages();
 renderProducts();
 openRequestedProduct();
@@ -937,7 +956,7 @@ grid.innerHTML=filtered.map(p=>`
 <div class="product-info">
 <small>${escapeHTML(p.category||'Fashion')}</small>
 <h3>${escapeHTML(p.name)}</h3>
-<div class="price">৳${money(p.selling_price)}</div>
+<div class="price">${productPriceMarkup(p)}</div>
 <button class="view-btn" onclick="openProductDetails('${escapeHTML(p.id)}')">VIEW DETAILS</button>
 </div>
 </article>`).join('');
@@ -1013,7 +1032,7 @@ document.getElementById('detailMainImage').src=detailImages[0];
 document.getElementById('detailMainImage').alt=selectedProduct.name||'Product';
 document.getElementById('detailCategory').textContent=selectedProduct.category||'Fashion';
 document.getElementById('detailName').textContent=selectedProduct.name||'Product';
-document.getElementById('detailPrice').textContent=money(selectedProduct.selling_price);
+document.getElementById('detailPrice').innerHTML=productPriceMarkup(selectedProduct);
 document.getElementById('detailDescription').textContent=selectedProduct.description||
 'Discover this item from the TAMKHUSH BY RATUL collection.';
 
@@ -1281,7 +1300,7 @@ existing.image=options.variation_image||existing.image;
 cart.push({
 id:selectedProduct.id,
 name:selectedProduct.name,
-price:Number(selectedProduct.selling_price||0),
+price:getProductSalePrice(selectedProduct),
 image:options.variation_image||productImage(selectedProduct),
 size:options.size,
 color:options.color,
@@ -1936,7 +1955,7 @@ if(!items.length){grid.innerHTML='<div class="empty">'+(isWishlist?'আপনা
 grid.innerHTML=items.map(product=>`
 <article class="product">
  <button class="product-image-button" onclick="openProductDetails('${escapeHTML(product.id)}')"><img src="${escapeHTML(productImage(product))}" alt="${escapeHTML(product.name)}" loading="lazy"></button>
- <div class="product-info"><small>${escapeHTML(product.category||'Fashion')}</small><h3>${escapeHTML(product.name)}</h3><div class="price">৳${money(product.selling_price)}</div>
+ <div class="product-info"><small>${escapeHTML(product.category||'Fashion')}</small><h3>${escapeHTML(product.name)}</h3><div class="price">${productPriceMarkup(product)}</div>
  <div class="saved-product-actions"><button class="primary" onclick="openProductDetails('${escapeHTML(product.id)}')">View Product</button>
  ${isWishlist?`<button onclick="removeWishlistItem('${escapeHTML(product.id)}')">Remove</button>`:''}</div></div>
 </article>`).join('');
