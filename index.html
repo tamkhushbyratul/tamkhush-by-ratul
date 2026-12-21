@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173c32">
+<title>TAMKHUSH BY RATUL | Premium Fashion Label</title>
+<meta name="description" content="Official E-commerce Website of TAMKHUSH BY RATUL. Define your style. Own your identity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#173c32;--ivory:#f4f0e7;--orange:#b95c36;--blue:#dce8e9;--ink:#242a27;--muted:#747b76;--line:#e6e4dc;--white:#fff;--shadow:0 16px 45px #173c3212}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",sans-serif}button,input,select,textarea{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.serif{font-family:"Playfair Display",serif}.announcement{background:var(--green);color:#fff;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:1.5px}.header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.head-inner{max-width:1400px;margin:auto;padding:17px 5%;display:flex;align-items:center;gap:28px}.logo{font-family:"Playfair Display",serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--green);white-space:nowrap}.logo small{display:block;font:9px "DM Sans";letter-spacing:3px;margin-top:2px}.nav{display:flex;gap:25px;margin:auto;font-size:12px;letter-spacing:1px;text-transform:uppercase}.nav a:hover,.nav a.active{color:var(--orange)}.head-actions{display:flex;align-items:center;gap:17px}.icon-btn{border:0;background:none;color:var(--green);font-size:19px;position:relative}.count{position:absolute;top:-7px;right:-9px;background:var(--orange);color:white;border-radius:20px;font:10px "DM Sans";padding:2px 5px}.hamb{display:none}.search-wrap{max-width:1400px;margin:auto;padding:0 5% 13px}.search-wrap input{width:100%;border:1px solid var(--line);background:#faf9f5;padding:12px 16px;outline:none}.hero{min-height:560px;background:linear-gradient(90deg,#102b25d9,#102b2510),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;color:white}.hero-content{max-width:1400px;width:100%;margin:auto;padding:80px 8%}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:clamp(42px,7vw,82px)/1.05 "Playfair Display",serif;max-width:700px;margin:22px 0}.hero p{font-size:14px;letter-spacing:1px}.btn{border:1px solid var(--green);background:var(--green);color:white;padding:14px 23px;text-transform:uppercase;letter-spacing:1.2px;font-size:11px;font-weight:700;display:inline-flex;justify-content:center;align-items:center;gap:8px;transition:.2s}.btn:hover{background:var(--orange);border-color:var(--orange)}.btn.light{background:var(--ivory);border-color:var(--ivory);color:var(--green)}.btn.outline{background:transparent;color:var(--green)}.btn.small{padding:10px 13px;font-size:10px}.section{max-width:1400px;margin:auto;padding:76px 5%}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px}.section-head h2{font:clamp(30px,4vw,44px) "Playfair Display",serif;color:var(--green);margin:8px 0}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{height:310px;position:relative;overflow:hidden;background:#ddd}.cat img{width:100%;height:100%;object-fit:cover;transition:.5s}.cat:hover img{transform:scale(1.05)}.cat:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0009)}.cat span{position:absolute;z-index:1;bottom:22px;left:22px;color:white;font:25px "Playfair Display",serif}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 15px}.product{min-width:0}.prod-image{position:relative;aspect-ratio:3/4;background:var(--ivory);overflow:hidden}.prod-image img{width:100%;height:100%;object-fit:cover;transition:.35s}.product:hover .prod-image img{transform:scale(1.035)}.heart{position:absolute;right:12px;top:12px;border:0;border-radius:50%;width:36px;height:36px;background:#fff;color:var(--green);font-size:18px}.prod-info{padding:12px 2px}.prod-name{font-size:13px;font-weight:600;cursor:pointer}.prices{margin:7px 0;font-size:13px}.old{color:#999;text-decoration:line-through;margin-left:6px}.prod-actions{display:flex;gap:7px}.prod-actions button{flex:1}.tag{font-size:9px;letter-spacing:1px;color:var(--orange);text-transform:uppercase}.feature-band{background:var(--ivory)}.feature-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:55px;align-items:center}.feature-list{display:flex;flex-direction:column;gap:0}.feature-item{padding:17px 0;border-bottom:1px solid #d9d7ce;display:flex;gap:15px}.feature-item b{font:19px "Playfair Display";color:var(--green)}.feature-item p{font-size:12px;color:var(--muted);margin:5px 0 0}.feature-photo{width:100%;height:500px;object-fit:cover}.story{background:var(--green);color:white}.story-inner{max-width:900px;text-align:center;margin:auto}.story h2{font:42px "Playfair Display";margin:15px}.story p{line-height:1.9;color:#d8e1dc;font-size:13px}.newsletter{background:var(--blue);text-align:center}.newsletter form{display:flex;max-width:480px;margin:25px auto 0}.newsletter input{flex:1;min-width:0;padding:14px;border:1px solid #c7d5d6}.newsletter button{border:0;background:var(--green);color:white;padding:0 20px}.footer{background:#102b25;color:#e8eee9;padding:55px 5% 25px}.footer-grid{max-width:1300px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:35px}.footer p,.footer a{font-size:12px;color:#bdc9c2;line-height:2}.footer h4{font-size:11px;letter-spacing:2px}.copyright{text-align:center;border-top:1px solid #ffffff22;margin-top:35px;padding-top:20px;font-size:10px;color:#aebbb3}
+.page{display:none;min-height:60vh}.page.active{display:block}.page-wrap{max-width:1300px;margin:auto;padding:45px 5%}.crumb{font-size:11px;color:var(--muted);margin-bottom:22px}.page-title{font:42px "Playfair Display";color:var(--green);margin:0 0 25px}.shop-tools{display:flex;justify-content:space-between;gap:12px;margin-bottom:25px;flex-wrap:wrap}.shop-tools select{padding:10px;border:1px solid var(--line);background:white}.detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:55px}.gallery-main{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--ivory)}.thumbs{display:flex;gap:9px;margin-top:10px}.thumbs img{width:65px;height:75px;object-fit:cover;cursor:pointer;border:1px solid var(--line)}.detail-info h1{font:38px "Playfair Display";color:var(--green)}.detail-price{font-size:22px;margin:15px 0}.detail-info p{font-size:13px;line-height:1.8;color:var(--muted)}.variant-label{font-size:11px;font-weight:700;margin:20px 0 8px}.variant-options{display:flex;gap:8px;flex-wrap:wrap}.variant-options button{padding:10px 14px;background:white;border:1px solid var(--line)}.variant-options button.selected{border-color:var(--green);background:var(--green);color:white}.qty{display:flex;align-items:center;gap:15px;margin:20px 0}.qty button{width:32px;height:32px;border:1px solid var(--line);background:white}.detail-buttons{display:flex;gap:10px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input{padding:10px;border:1px solid var(--line);width:130px}.cart-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:30px}.cart-row{display:flex;gap:15px;padding:15px 0;border-bottom:1px solid var(--line);align-items:center}.cart-row img{width:85px;height:105px;object-fit:cover}.cart-row-info{flex:1}.cart-row button{border:0;background:none;color:var(--orange)}.summary{background:var(--ivory);padding:24px;height:max-content}.summary-line{display:flex;justify-content:space-between;margin:14px 0;font-size:13px}.summary-total{font-size:19px;font-weight:700;border-top:1px solid #d9d5ca;padding-top:15px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:700}.field input,.field select,.field textarea{padding:13px;border:1px solid var(--line);background:white;outline-color:var(--green);width:100%}.payment-choice{border:1px solid var(--line);padding:13px;margin:8px 0;display:flex;gap:10px;align-items:center;font-size:13px}.receipt{max-width:760px;margin:20px auto;border:1px solid var(--line);padding:25px;background:white}.receipt-head{background:var(--green);color:white;padding:25px}.receipt-head h2{font:26px "Playfair Display";margin:0}.receipt-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:12px}.receipt-table td,.receipt-table th{padding:12px 7px;border-bottom:1px solid var(--line);text-align:left}.receipt-table .right{text-align:right}.status{display:inline-block;padding:7px 10px;background:#fff2df;color:#8a571c;font-size:10px}.empty{text-align:center;padding:60px 15px;color:var(--muted)}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:12px 20px;z-index:80;font-size:12px;display:none}.mobile-nav{display:none}
+@media(max-width:900px){.nav{gap:13px}.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(2,1fr)}.feature-layout{gap:25px}.cat{height:260px}}
+@media(max-width:650px){.announcement{font-size:9px}.head-inner{padding:13px 5%;gap:13px}.logo{font-size:18px}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:white;padding:20px 6%;flex-direction:column;border-bottom:1px solid var(--line)}.nav.open{display:flex}.hamb{display:inline-block}.head-actions{margin-left:auto;gap:10px}.search-wrap{padding:0 5% 10px}.hero{min-height:470px;background-position:58% center}.hero-content{padding:55px 7%}.hero h1{font-size:48px}.section{padding:52px 5%}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}.prod-actions{flex-direction:column}.categories{gap:9px}.cat{height:210px}.cat span{font-size:21px;left:14px;bottom:15px}.feature-layout,.detail-grid,.cart-layout{grid-template-columns:1fr}.feature-photo{height:330px;grid-row:1}.section-head{align-items:start;gap:10px}.section-head .btn{white-space:nowrap}.page-wrap{padding:30px 5%}.page-title{font-size:34px}.detail-info h1{font-size:31px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:first-child{grid-column:1/-1}.receipt{padding:12px}.receipt-head{padding:18px}.receipt-table{font-size:10px}.receipt-table td,.receipt-table th{padding:9px 3px}}
+@media print{.header,.announcement,.footer,.no-print,.toast{display:none!important}.page{display:block!important}.receipt{border:0;margin:0;max-width:none}.receipt-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="announcement">COMPLIMENTARY STYLE, DELIVERED TO YOUR DOOR · SHOP THE NEW COLLECTION</div>
+<header class="header">
+ <div class="head-inner">
+  <a class="logo" href="#home">TAMKHUSH BY RATUL<small>PREMIUM FASHION LABEL</small></a>
+  <nav class="nav" id="nav"><a href="#home">Home</a><a href="#shop?gender=Men">Men</a><a href="#shop?gender=Women">Women</a><a href="#shop?gender=Unisex">Unisex</a><a href="#shop">Shop All</a></nav>
+  <div class="head-actions">
+   <button class="icon-btn hamb" onclick="toggleNav()" aria-label="Menu">☰</button>
+   <button class="icon-btn" onclick="focusSearch()" aria-label="Search">⌕</button>
+   <button class="icon-btn" onclick="go('#wishlist')" aria-label="Wishlist">♡</button>
+   <button class="icon-btn" onclick="go('#cart')" aria-label="Cart">♧<span class="count" id="cartCount">0</span></button>
+  </div>
+ </div>
+ <div class="search-wrap"><input id="globalSearch" placeholder="Search by product name, SKU or category..." onkeydown="if(event.key==='Enter')searchProducts(this.value)"></div>
+</header>
+
+<main>
+<section id="homePage" class="page active">
+ <section class="hero"><div class="hero-content"><div class="eyebrow">The new season · 2026 collection</div><h1 class="serif">DEFINE YOUR STYLE.<br>OWN YOUR IDENTITY.</h1><p>Thoughtfully selected fashion. Made to express you.</p><a href="#shop" class="btn light">Explore Collection ↗</a></div></section>
+ <section class="section"><div class="section-head"><div><div class="eyebrow muted">Discover your look</div><h2>Shop by Category</h2></div><a href="#shop" class="btn outline small">View All</a></div>
+ <div class="categories">
+  <a class="cat" href="#shop?category=Men"><img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80" onerror="this.src='https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=700&q=80'"><span>Men</span></a>
+  <a class="cat" href="#shop?category=Women"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"><span>Women</span></a>
+  <a class="cat" href="#shop?category=Unisex"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80"><span>Unisex</span></a>
+  <a class="cat" href="#shop?category=Accessories"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=700&q=80"><span>Accessories</span></a>
+ </div></section>
+ <section class="section" style="padding-top:15px"><div class="section-head"><div><div class="eyebrow muted">Fresh from TKR</div><h2>New Arrivals</h2></div><a href="#shop" class="btn outline small">Shop All</a></div><div id="homeProducts" class="products"><div class="empty">Loading latest collection…</div></div></section>
+ <section class="section feature-band"><div class="feature-layout"><div><div class="eyebrow muted">A better way to shop</div><h2 class="serif" style="font-size:40px;color:var(--green)">Smart Shopping,<br>Made Simple.</h2><div class="feature-list">
+  <div class="feature-item"><div>✦</div><div><b>Smart Search</b><p>Find products by name, SKU or category.</p></div></div>
+  <div class="feature-item"><div>♡</div><div><b>Wishlist</b><p>Save the pieces you love for later.</p></div></div>
+  <div class="feature-item"><div>↔</div><div><b>Size Guide</b><p>Choose your fit with confidence.</p></div></div>
+  <div class="feature-item"><div>⌁</div><div><b>Order Tracking</b><p>Follow your order from dispatch to delivery.</p></div></div>
+  <div class="feature-item"><div>♧</div><div><b>Customer Notifications</b><p>Stay updated on order and payment progress.</p></div></div>
+  <div class="feature-item"><div>%</div><div><b>Dynamic Coupons</b><p>Enjoy offers managed by TKR.</p></div></div>
+  <div class="feature-item"><div>☰</div><div><b>Mobile Navigation</b><p>A seamless experience on every screen.</p></div></div>
+  <div class="feature-item"><div>✓</div><div><b>Secure Shopping</b><p>Order and payment checks at checkout.</p></div></div>
+ </div></div><img class="feature-photo" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection"></div></section>
+ <section class="section story"><div class="story-inner"><div class="eyebrow">Our philosophy</div><h2>Style is personal. Make it yours.</h2><p>TAMKHUSH BY RATUL brings together considered design, expressive details and everyday versatility. Discover pieces that feel like you, and make every day your own.</p><a class="btn light" href="#shop">Discover TKR</a></div></section>
+ <section class="section newsletter"><div class="eyebrow">Stay in the know</div><h2 class="serif" style="font-size:36px;color:var(--green)">A little style in your inbox.</h2><p class="muted">Sign up for collection launches and special offers.</p><form onsubmit="event.preventDefault();toast('Thank you for subscribing! Newsletter connection will be enabled with the backend.');"><input type="email" required placeholder="Your email address"><button>SUBSCRIBE</button></form></section>
+</section>
+
+<section id="shopPage" class="page"><div class="page-wrap"><div class="crumb"><a href="#home">Home</a> / Shop</div><div class="section-head"><div><div class="eyebrow muted">Explore TKR</div><h1 class="page-title" id="shopTitle">Shop All</h1></div></div><div class="shop-tools"><div class="filters"><input id="filterSearch" placeholder="Search products" oninput="renderShop()"><select id="genderFilter" onchange="renderShop()"><option value="">All genders</option><option>Men</option><option>Women</option><option>Unisex</option></select><select id="categoryFilter" onchange="renderShop()"><option value="">All categories</option></select><select id="sizeFilter" onchange="renderShop()"><option value="">All sizes</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div><select id="sortFilter" onchange="renderShop()"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name A-Z</option></select></div><div id="shopProducts" class="products"></div></div></section>
+
+<section id="detailPage" class="page"><div class="page-wrap"><div class="crumb"><a href="#home">Home</a> / <a href="#shop">Shop</a> / Product Details</div><div id="detailContent"></div><section style="margin-top:70px"><div class="section-head"><div><div class="eyebrow muted">You may also like</div><h2 class="serif" style="font-size:34px;color:var(--green)">Related Pieces</h2></div></div><div id="relatedProducts" class="products"></div></section></div></section>
+
+<section id="cartPage" class="page"><div class="page-wrap"><div class="crumb"><a href="#home">Home</a> / Cart</div><h1 class="page-title">Your Shopping Bag</h1><div id="cartContent"></div></div></section>
+<section id="checkoutPage" class="page"><div class="page-wrap"><div class="crumb"><a href="#cart">Cart</a> / Checkout</div><h1 class="page-title">Checkout</h1><div id="checkoutContent"></div></div></section>
+<section id="wishlistPage" class="page"><div class="page-wrap"><div class="crumb"><a href="#home">Home</a> / Wishlist</div><h1 class="page-title">Your Wishlist</h1><div id="wishlistContent" class="products"></div></div></section>
+<section id="receiptPage" class="page"><div class="page-wrap"><div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h1 class="page-title">Your Order Receipt</h1><div><button class="btn outline" onclick="window.print()">Print / Save PDF</button> <button class="btn" onclick="shareReceipt()">Share Receipt</button></div></div><div id="receiptContent"></div></div></section>
+<section id="trackingPage" class="page"><div class="page-wrap"><h1 class="page-title">Track Your Order</h1><form onsubmit="event.preventDefault();trackOrder()" style="display:flex;gap:10px;max-width:550px"><input id="trackNumber" required placeholder="Enter order number" style="flex:1;padding:13px;border:1px solid var(--line)"><button class="btn">Track</button></form><div id="trackingResult"></div></div></section>
+</main>
+<footer class="footer"><div class="footer-grid"><div><div class="logo" style="color:white">TAMKHUSH BY RATUL<small>PREMIUM FASHION LABEL</small></div><p>DEFINE YOUR STYLE. OWN YOUR IDENTITY.</p><p>Official E-commerce Website & Admin Dashboard of TAMKHUSH BY RATUL.</p></div><div><h4>EXPLORE</h4><p><a href="#shop">Shop All</a><br><a href="#shop?gender=Men">Men</a><br><a href="#shop?gender=Women">Women</a><br><a href="#shop?gender=Unisex">Unisex</a></p></div><div><h4>CUSTOMER CARE</h4><p><a href="#tracking">Track Order</a><br><a href="#cart">Shopping Bag</a><br><a href="#wishlist">Wishlist</a><br><a href="#home">Contact & Support</a></p></div></div><div class="copyright">© 2026 TAMKHUSH BY RATUL. ALL RIGHTS RESERVED.</div></footer>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ================= TKR CONFIGURATION =================
+   Add your Supabase Project URL and PUBLIC anon key below.
+   Never put a service_role key in this public website.
+======================================================= */
+const SUPABASE_URL = "https://ohkkmvsussnkwujyebtw.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_PUBLIC_KEY_HERE";
+let db = null;
+if (window.supabase && SUPABASE_ANON_KEY.startsWith("eyJ")) {
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+let products=[], categories=[], methods=[], activeProduct=null, selectedVariant=null, quantity=1;
+let cart=JSON.parse(localStorage.getItem("tkr_cart")||"[]");
+let wishlist=JSON.parse(localStorage.getItem("tkr_wishlist")||"[]");
+let lastReceipt=null;
+const money=n=>"৳"+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display="none",2600)}
+function toggleNav(){document.getElementById("nav").classList.toggle("open")}
+function focusSearch(){document.getElementById("globalSearch").focus();window.scrollTo({top:0,behavior:"smooth"})}
+function go(hash){location.hash=hash}
+function saveCart(){localStorage.setItem("tkr_cart",JSON.stringify(cart));document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.qty,0)}
+function saveWishlist(){localStorage.setItem("tkr_wishlist",JSON.stringify(wishlist))}
+function imageOf(p){return p.image_url||p.image||p.thumbnail_url||p.product_images?.[0]?.image_url||"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80"}
+function priceOf(p,v){return Number(v?.selling_price??v?.price??p.selling_price??p.price??0)}
+function variantsOf(p){return p.product_variants||p.variants||[]}
+async function init(){
+ saveCart(); route();
+ if(!db){document.getElementById("homeProducts").innerHTML='<div class="empty" style="grid-column:1/-1">Add your Supabase anon public key in the configuration section at the bottom of this file to load live products.</div>';return}
+ try{
+  const [pr,cr,pm]=await Promise.all([
+   db.from("products").select("*,product_variants(*),product_images(*)").eq("is_published",true),
+   db.from("categories").select("*"),
+   db.from("payment_methods").select("*").eq("is_enabled",true).order("sort_order")
+  ]);
+  if(pr.error)throw pr.error; products=pr.data||[];
+  categories=cr.data||[]; methods=pm.data||[];
+  renderHome();renderShop();populateCategories();
+ }catch(e){console.error(e);document.getElementById("homeProducts").innerHTML='<div class="empty" style="grid-column:1/-1">Could not load products. Please verify Supabase connection, table permissions and published product records.</div>'}
+}
+function card(p){
+ let v=variantsOf(p)[0],price=priceOf(p,v),old=Number(v?.regular_price??p.regular_price??0);
+ let wished=wishlist.includes(p.id);
+ return `<article class="product"><div class="prod-image"><img loading="lazy" src="${esc(imageOf(p))}" alt="${esc(p.name)}" onclick="openProduct('${p.id}')"><button class="heart" onclick="toggleWish('${p.id}')" aria-label="Wishlist">${wished?"♥":"♡"}</button>${p.discount_price||p.discount_percent?'<span style="position:absolute;left:10px;top:10px;background:var(--orange);color:white;padding:6px 8px;font-size:9px">SPECIAL PRICE</span>':""}</div><div class="prod-info"><div class="tag">${esc(p.gender||p.product_type||"TKR COLLECTION")}</div><div class="prod-name" onclick="openProduct('${p.id}')">${esc(p.name)}</div><div class="prices">${money(price)} ${old>price?`<span class="old">${money(old)}</span>`:""}</div><div class="prod-actions"><button class="btn small outline" onclick="openProduct('${p.id}')">Buy Now</button><button class="btn small" onclick="addToCart('${p.id}')">Add to Cart</button></div></div></article>`
+}
+function renderHome(){let list=[...products].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,8);document.getElementById("homeProducts").innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1">New arrivals are coming soon.</div>'}
+function populateCategories(){let s=document.getElementById("categoryFilter");s.innerHTML='<option value="">All categories</option>'+categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}
+function renderShop(){
+ let list=[...products],q=(document.getElementById("filterSearch")?.value||"").toLowerCase(),g=document.getElementById("genderFilter")?.value||"",cat=document.getElementById("categoryFilter")?.value||"",size=document.getElementById("sizeFilter")?.value||"",sort=document.getElementById("sortFilter")?.value||"new";
+ if(q)list=list.filter(p=>(p.name+" "+(p.sku||"")+" "+(p.description||"")).toLowerCase().includes(q));
+ if(g)list=list.filter(p=>(p.gender||"").toLowerCase()===g.toLowerCase());
+ if(cat)list=list.filter(p=>String(p.category_id||p.category||"")===cat);
+ if(size)list=list.filter(p=>variantsOf(p).some(v=>String(v.size||"").toUpperCase()===size));
+ if(sort==="low")list.sort((a,b)=>priceOf(a)-priceOf(b));if(sort==="high")list.sort((a,b)=>priceOf(b)-priceOf(a));if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));if(sort==="new")list.sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+ document.getElementById("shopProducts").innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1">No matching products found.</div>'
+}
+function searchProducts(q){go("#shop");setTimeout(()=>{document.getElementById("filterSearch").value=q;renderShop()},30)}
+function toggleWish(id){wishlist.includes(id)?wishlist=wishlist.filter(x=>x!==id):wishlist.push(id);saveWishlist();renderHome();renderShop();if(location.hash==="#wishlist")renderWishlist();toast(wishlist.includes(id)?"Added to wishlist":"Removed from wishlist")}
+function renderWishlist(){let list=products.filter(p=>wishlist.includes(p.id));document.getElementById("wishlistContent").innerHTML=list.length?list.map(card).join(""):'<div class="empty" style="grid-column:1/-1">Your wishlist is empty.</div>'}
+function addToCart(id,variantId=null,qty=1){let p=products.find(x=>String(x.id)===String(id));if(!p)return;let v=variantsOf(p).find(x=>String(x.id)===String(variantId))||variantsOf(p)[0]||null;let key=id+"_"+(v?.id||"");let item=cart.find(x=>x.key===key);if(item)item.qty+=qty;else cart.push({key,productId:id,variantId:v?.id||null,qty,name:p.name,variant:v?`${v.size||""} ${v.color||""}`.trim():"",sku:v?.tkr_sku||p.sku||"",image:imageOf(p),price:priceOf(p,v)});saveCart();toast("Added to your shopping bag")}
+function openProduct(id){activeProduct=products.find(x=>String(x.id)===String(id));if(!activeProduct)return;selectedVariant=variantsOf(activeProduct)[0]||null;quantity=1;renderDetail();go("#product/"+id)}
+function renderDetail(){
+ let p=activeProduct,imgs=(p.product_images||[]).map(x=>x.image_url||x.url).filter(Boolean);if(!imgs.length)imgs=[imageOf(p)];
+ let vs=variantsOf(p),v=selectedVariant,price=priceOf(p,v);
+ document.getElementById("detailContent").innerHTML=`<div class="detail-grid"><div><img id="mainDetailImage" class="gallery-main" src="${esc(imgs[0])}" alt="${esc(p.name)}"><div class="thumbs">${imgs.map(src=>`<img src="${esc(src)}" onclick="document.getElementById('mainDetailImage').src=this.src">`).join("")}</div></div><div class="detail-info"><div class="tag">${esc(p.gender||p.product_type||"TKR COLLECTION")}</div><h1>${esc(p.name)}</h1><div class="detail-price">${money(price)}</div><p>${esc(p.description||"Discover the details, fit and finish of this TKR piece.")}</p><div class="variant-label">SELECT SIZE / VARIANT</div><div class="variant-options">${vs.length?vs.map(x=>`<button class="${v&&v.id===x.id?"selected":""}" onclick="selectVariant('${x.id}')">${esc([x.size,x.color].filter(Boolean).join(" / ")||x.variant_name||"Option")}</button>`).join(""):'<span class="muted">Standard option</span>'}</div><div class="variant-label">QUANTITY</div><div class="qty"><button onclick="changeQty(-1)">−</button><b id="detailQty">1</b><button onclick="changeQty(1)">+</button></div><p id="stockText">${v?.stock_quantity!==undefined?`Available stock: ${v.stock_quantity}`:"Stock availability confirmed at checkout."}</p><div class="detail-buttons"><button class="btn" onclick="addDetailCart()">Add to Cart</button><button class="btn outline" onclick="addDetailCart();go('#cart')">Order Now</button><button class="btn outline" onclick="toggleWish('${p.id}')">♡ Wishlist</button></div><div class="variant-label">PRODUCT DETAILS</div><p>SKU: ${esc(v?.tkr_sku||p.sku||"Assigned by TKR")}<br>Secure checkout · Order tracking available</p><details><summary>Size Guide</summary><p>Please check the size information provided in the selected variant. Contact customer support if you need fitting assistance.</p></details></div></div>`;
+ let related=products.filter(x=>x.id!==p.id&&x.category_id===p.category_id).slice(0,4);document.getElementById("relatedProducts").innerHTML=related.map(card).join("")||'<div class="muted">More pieces coming soon.</div>'
+}
+function selectVariant(id){selectedVariant=variantsOf(activeProduct).find(x=>String(x.id)===String(id));renderDetail()}
+function changeQty(n){quantity=Math.max(1,quantity+n);document.getElementById("detailQty").textContent=quantity}
+function addDetailCart(){addToCart(activeProduct.id,selectedVariant?.id,quantity)}
+function cartTotal(){return cart.reduce((s,x)=>s+x.price*x.qty,0)}
+function renderCart(){
+ let el=document.getElementById("cartContent");if(!cart.length){el.innerHTML='<div class="empty">Your bag is currently empty.<br><br><a class="btn" href="#shop">Continue Shopping</a></div>';return}
+ el.innerHTML=`<div class="cart-layout"><div>${cart.map(x=>`<div class="cart-row"><img src="${esc(x.image)}"><div class="cart-row-info"><b>${esc(x.name)}</b><p class="muted">${esc(x.variant)} · ${esc(x.sku)}</p><p>${money(x.price)} × ${x.qty}</p><button onclick="removeCart('${x.key}')">Remove</button></div><b>${money(x.price*x.qty)}</b></div>`).join("")}</div><aside class="summary"><h3 class="serif">Order Summary</h3><div class="summary-line"><span>Subtotal</span><b>${money(cartTotal())}</b></div><div class="summary-line"><span>Delivery</span><span>Calculated at checkout</span></div><div class="summary-line summary-total"><span>Subtotal</span><b>${money(cartTotal())}</b></div><button class="btn" style="width:100%" onclick="go('#checkout')">Proceed to Checkout</button></aside></div>`
+}
+function removeCart(key){cart=cart.filter(x=>x.key!==key);saveCart();renderCart()}
+async function loadPaymentMethods(){
+ if(methods.length)return methods;
+ if(db){let r=await db.from("payment_methods").select("*").eq("is_enabled",true).order("sort_order");if(!r.error)methods=r.data||[]}
+ if(!methods.length)methods=[{method_key:"cod",display_name:"Cash on Delivery",type:"cod"},{method_key:"bkash",display_name:"bKash",type:"manual"},{method_key:"nagad",display_name:"Nagad",type:"manual"},{method_key:"rocket",display_name:"Rocket",type:"manual"}];
+ return methods
+}
+async function renderCheckout(){
+ if(!cart.length){go("#cart");return}
+ await loadPaymentMethods();
+ document.getElementById("checkoutContent").innerHTML=`<form id="checkoutForm" class="cart-layout" onsubmit="submitOrder(event)"><div><h3 class="serif">Delivery Information</h3><div class="form-grid">
+ <div class="field"><label>Full Name *</label><input name="customer_name" required></div><div class="field"><label>Mobile Number *</label><input name="phone" required inputmode="tel"></div>
+ <div class="field full"><label>Email Address</label><input name="email" type="email"></div><div class="field"><label>District *</label><input name="district" required></div><div class="field"><label>Thana / Upazila *</label><input name="thana" required></div><div class="field full"><label>Full Address *</label><textarea name="address" rows="3" required></textarea></div>
+ </div><h3 class="serif" style="margin-top:30px">Payment Method</h3><div>${methods.map((m,i)=>`<label class="payment-choice"><input type="radio" name="payment_method" value="${esc(m.method_key||m.id||m.type)}" ${i===0?"checked":""}> <b>${esc(m.display_name||m.name||m.type)}</b> ${m.logo_url?`<img src="${esc(m.logo_url)}" style="height:23px;margin-left:auto">`:""}</label>`).join("")}</div><div id="manualPaymentFields" class="form-grid" style="margin-top:15px"><div class="field"><label>Sender Number (if applicable)</label><input name="sender_number"></div><div class="field"><label>Transaction ID (if applicable)</label><input name="transaction_id"></div></div><p class="muted" style="font-size:11px">Manual payment is subject to verification. Your order will not be marked paid until verified by TKR.</p><button class="btn" type="submit">Place Order</button></div><aside class="summary"><h3 class="serif">Your Order</h3>${cart.map(x=>`<div class="summary-line"><span>${esc(x.name)} × ${x.qty}</span><b>${money(x.price*x.qty)}</b></div>`).join("")}<div class="summary-line"><span>Subtotal</span><b>${money(cartTotal())}</b></div><div class="summary-line"><span>Delivery · Dhaka</span><b>${money(70)}</b></div><div class="summary-line summary-total"><span>Total</span><b>${money(cartTotal()+70)}</b></div><p class="muted" style="font-size:10px">Initial delivery estimate: Inside Dhaka ৳70, Outside Dhaka ৳130. Final charge is determined by the configured delivery rules.</p></aside></form>`;
+ document.querySelectorAll('input[name="payment_method"]').forEach(x=>x.addEventListener("change",()=>{let m=methods.find(y=>(y.method_key||y.id||y.type)===x.value);let box=document.getElementById("manualPaymentFields");box.style.display=(m?.type==="cod"||m?.method_key==="cod")?"none":"grid"}));
+}
+async function submitOrder(e){
+ e.preventDefault();
+ if(!db){toast("Connect Supabase and configure the order-creation backend before placing orders.");return}
+ // Secure order creation must be handled by a database RPC/Edge Function that recalculates
+ // prices, validates stock/coupons/delivery and records payment. Never trust browser totals.
+ const form=new FormData(e.target),payload={customer_name:form.get("customer_name"),phone:form.get("phone"),email:form.get("email"),district:form.get("district"),thana:form.get("thana"),address:form.get("address"),payment_method:form.get("payment_method"),sender_number:form.get("sender_number"),transaction_id:form.get("transaction_id"),items:cart.map(x=>({variant_id:x.variantId,product_id:x.productId,quantity:x.qty}))};
+ toast("Order backend RPC is not yet configured. No order or payment has been recorded.");
+ console.warn("Checkout payload for secure server-side order function:",payload);
+}
+async function trackOrder(){
+ let n=document.getElementById("trackNumber").value.trim(),el=document.getElementById("trackingResult");
+ if(!db){el.innerHTML='<p class="muted">Connect Supabase to enable live order tracking.</p>';return}
+ let r=await db.from("orders").select("order_number,status,order_status,created_at").eq("order_number",n).maybeSingle();
+ if(r.error||!r.data){el.innerHTML='<p class="muted">Order not found. Please check the order number.</p>';return}
+ el.innerHTML=`<div class="summary" style="margin-top:25px"><b>Order ${esc(r.data.order_number)}</b><p>Status: ${esc(r.data.order_status||r.data.status||"Processing")}</p><p class="muted">Placed: ${new Date(r.data.created_at).toLocaleString()}</p></div>`
+}
+function renderReceipt(data){
+ lastReceipt=data;
+ document.getElementById("receiptContent").innerHTML=`<div class="receipt"><div class="receipt-head"><div style="font-size:10px;letter-spacing:3px">PREMIUM FASHION LABEL</div><h2>TAMKHUSH BY RATUL</h2><p style="font-size:10px;letter-spacing:2px">DEFINE YOUR STYLE. OWN YOUR IDENTITY.</p><h2 style="margin-top:25px">ORDER CONFIRMED</h2><p style="font-size:12px">Thank you for shopping with us.</p></div><div style="display:flex;justify-content:space-between;gap:15px;margin:22px 0;font-size:12px"><div><b>ORDER NUMBER</b><p>${esc(data.order_number)}</p></div><div style="text-align:right"><b>ORDER DATE</b><p>${esc(data.date||new Date().toLocaleDateString())}</p></div></div><hr style="border:0;border-top:1px solid var(--line)"><h4>CUSTOMER INFORMATION</h4><p style="font-size:12px;line-height:1.8">${esc(data.customer_name)}<br>${esc(data.phone)}<br>${esc(data.address)}, ${esc(data.thana)}, ${esc(data.district)}</p><h4>ORDER ITEMS</h4><table class="receipt-table"><thead><tr><th>Product</th><th>Qty</th><th class="right">Amount</th></tr></thead><tbody>${data.items.map(x=>`<tr><td>${esc(x.name)}<br><small>${esc(x.variant||"")} · ${esc(x.sku||"")}</small></td><td>${x.qty}</td><td class="right">${money(x.price*x.qty)}</td></tr>`).join("")}</tbody></table><div style="max-width:300px;margin-left:auto;font-size:12px"><div class="summary-line"><span>Subtotal</span><b>${money(data.subtotal)}</b></div><div class="summary-line"><span>Discount</span><b>− ${money(data.discount||0)}</b></div><div class="summary-line"><span>Delivery</span><b>${money(data.delivery||0)}</b></div><div class="summary-line summary-total"><span>Grand Total</span><b>${money(data.total)}</b></div><div class="summary-line"><span>Paid Amount</span><b>${money(data.paid||0)}</b></div><div class="summary-line"><span>Due Amount</span><b>${money(data.due??data.total)}</b></div></div><p><span class="status">${esc(data.payment_status||"Payment Pending")}</span></p><hr style="border:0;border-top:1px solid var(--line)"><div style="text-align:center;padding:20px"><b class="serif" style="font-size:20px;color:var(--green)">THANK YOU FOR CHOOSING TKR</b><p style="font-size:10px;color:var(--muted)">For order support, please contact TAMKHUSH BY RATUL.</p></div><p style="font-size:9px;color:#999;text-align:center">Customer copy · Internal purchase cost, supplier details and profit are not displayed.</p></div>`
+}
+async function shareReceipt(){if(!lastReceipt){toast("No receipt available to share.");return}let txt=`TAMKHUSH BY RATUL\nOrder: ${lastReceipt.order_number}\nTotal: ${money(lastReceipt.total)}\nThank you for shopping with TKR.`;if(navigator.share){try{await navigator.share({title:"TKR Order Receipt",text:txt})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(txt);toast("Receipt summary copied")}}
+function route(){
+ let h=location.hash||"#home",parts=h.slice(1).split("/"),page=parts[0].split("?")[0];
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ let map={home:"homePage",shop:"shopPage",product:"detailPage",cart:"cartPage",checkout:"checkoutPage",wishlist:"wishlistPage",receipt:"receiptPage",tracking:"trackingPage"};
+ let target=document.getElementById(map[page]||"homePage");target.classList.add("active");document.getElementById("nav").classList.remove("open");
+ if(page==="shop"){let params=new URLSearchParams(h.split("?")[1]||"");document.getElementById("genderFilter").value=params.get("gender")||"";renderShop()}
+ if(page==="product"&&parts[1]){let p=products.find(x=>String(x.id)===parts[1]);if(p){activeProduct=p;selectedVariant=variantsOf(p)[0]||null;renderDetail()}}
+ if(page==="cart")renderCart();if(page==="checkout")renderCheckout();if(page==="wishlist")renderWishlist();
+ window.scrollTo(0,0)
+}
+window.addEventListener("hashchange",route);
+init();
+</script>
+</body>
+</html>
