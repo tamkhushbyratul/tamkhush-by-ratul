@@ -228,7 +228,7 @@ const TKR_SIZE_GROUPS={"Clothing":["XS","S","M","L","XL","XXL","3XL"],"Pants":["
 const TKR_SIZE_OPTIONS=Object.values(TKR_SIZE_GROUPS).flat();
 function tkrVariationMarkup(v={},i=0){
  const sizes=Array.isArray(v.sizes)?v.sizes.map(String):[];
- return `<div class="card tkr-var-row" data-variation-id="${esc(v.id||"")}" style="margin:10px 0;padding:12px"><div class="form-grid">
+ return `<div class="card tkr-var-row" data-variation-id="${esc(v.id||"")}" style="margin:10px 0;padding:12px"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn danger small" onclick="removeTkrVariationRow(this)">🗑 Remove Variation</button></div><div class="form-grid">
   <div class="field"><label>Color *</label><input data-v="color" required value="${esc(v.color_name||v.color||"")}"></div>
   <div class="field"><label>Supplier SKU / Product Code</label><input data-v="supplier_sku" value="${esc(v.sku||"")}"></div>
   <div class="field wide"><label>Supplier Product URL</label><input data-v="supplier_product_url" type="url" value="${esc(v.supplier_product_url||"")}"></div>
@@ -239,6 +239,14 @@ function tkrVariationMarkup(v={},i=0){
 function openTkrSizePicker(btn){const row=btn.closest(".tkr-var-row"),pop=row.querySelector(".tkr-size-popup");pop.hidden=false;pop.querySelectorAll("[data-size-option]").forEach(x=>x.onchange=()=>{const selected=[...pop.querySelectorAll("[data-size-option]:checked")].map(x=>x.value);btn.textContent=`Select Sizes (${selected.length})`;row.querySelector("[data-selected-sizes]").innerHTML=selected.map(s=>`<span class="size-selected-chip">${esc(s)}</span>`).join("")||'<small class="muted">No sizes selected yet.</small>'})}
 function closeTkrSizePicker(btn){btn.closest(".tkr-size-popup").hidden=true}
 function addTkrVariationRow(){const host=$("#tkrVariations");host.insertAdjacentHTML("beforeend",tkrVariationMarkup({},host.children.length));}
+function removeTkrVariationRow(btn){
+ const host=$("#tkrVariations"),row=btn.closest(".tkr-var-row");
+ if(!row)return;
+ if(host.querySelectorAll(".tkr-var-row").length<=1){toast("At least one color variation is required.");return}
+ const color=row.querySelector('[data-v="color"]')?.value.trim()||"this variation";
+ if(!confirm(`Remove ${color} variation? This will be deleted when you save the product.`))return;
+ row.remove();
+}
 async function saveProduct(){
  const f=$("#productForm");if(!f.reportValidity())return;
  const fd=new FormData(f),id=fd.get("id"),name=String(fd.get("name")||"").trim();
@@ -256,8 +264,10 @@ async function saveProduct(){
   const pid=pr.data.id,generatedSku=pr.data.tkr_sku||"TKR";
   const oldQ=await db.from("product_variations").select("*").eq("product_id",pid);if(oldQ.error)throw oldQ.error;
   const old=oldQ.data||[];
+  const retainedVariationIds=new Set();
   for(let i=0;i<vals.length;i++){
    const v=vals[i],existing=old.find(x=>x.id===v.id)||old.find(x=>String(x.color||"").toLowerCase()===v.color.toLowerCase());
+   if(existing?.id)retainedVariationIds.add(existing.id);
    let images=Array.isArray(existing?.images)?[...existing.images]:[];
    if(v.file){const u=await uploadImage(v.file,"product-images");images=[u]}
    const supplierSku=payload.source_type==="own"?`${generatedSku}-V${i+1}`:(v.supplier_sku||existing?.sku||`${generatedSku}-V${i+1}`);
@@ -265,6 +275,8 @@ async function saveProduct(){
    const saved=existing?await db.from("product_variations").update(data).eq("id",existing.id):await db.from("product_variations").insert(data);
    if(saved.error)throw saved.error;
   }
+  const removedVariationIds=old.filter(v=>!retainedVariationIds.has(v.id)).map(v=>v.id);
+  if(removedVariationIds.length){const removed=await db.from("product_variations").delete().in("id",removedVariationIds);if(removed.error)throw removed.error}
   invalidate("products","product_variations");closeModal();toast(`Product saved · ${generatedSku}`);render();
  }catch(e){toast("Product save failed: "+e.message)}
 }
