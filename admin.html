@@ -353,7 +353,7 @@ async function openBannerEditor(id=null){
    <div class="field wide"><label>Advertisement Title *</label><input name="title" required value="${esc(b?.title||"")}" placeholder="Summer Collection"></div>
    <div class="field"><label>Headline</label><input name="headline" value="${esc(b?.headline||"")}"></div>
    <div class="field"><label>Subtitle</label><input name="subtitle" value="${esc(b?.subtitle||"")}"></div>
-   <div class="field wide"><label>Which Product? *</label><select name="link_product_id" required><option value="">Select product</option>${ps.map(p=>`<option value="${p.id}" ${b?.link_product_id===p.id?"selected":""}>${esc(p.name)} · ${esc(p.tkr_sku||"")}</option>`).join("")}</select></div>
+   <div class="field wide"><label>Which Product? *</label><input id="bannerProductSearch" type="search" placeholder="Search product name or TKR SKU..." autocomplete="off" style="margin-bottom:8px"><select name="link_product_id" id="bannerProductSelect" required size="5" style="height:auto;min-height:125px"><option value="">Select product</option>${ps.map(p=>`<option value="${p.id}" data-search="${esc((String(p.name||"")+" "+String(p.tkr_sku||"")).toLowerCase())}" ${b?.link_product_id===p.id?"selected":""}>${esc(p.name)} · ${esc(p.tkr_sku||"")}</option>`).join("")}</select><small class="muted">Search by product name or TKR SKU, then select a product from the results.</small></div>
    <div class="field"><label>Media Type</label><select name="media_type" id="bannerMediaType" onchange="document.getElementById('bannerMediaFile').accept=this.value==='video'?'video/*':'image/*'"><option value="image" ${b?.media_type!=="video"?"selected":""}>Image</option><option value="video" ${b?.media_type==="video"?"selected":""}>Video</option></select></div>
    <div class="field"><label>Display Order</label><input name="sort_order" type="number" value="${esc(b?.sort_order??0)}"></div>
    <div class="field wide"><label>Upload Advertisement Photo / Video *</label><input id="bannerMediaFile" name="media_file" type="file" accept="${b?.media_type==="video"?"video/*":"image/*"}" ${b?.media_url?"":"required"}><small class="muted">Images max 8MB; videos max 50MB. A new upload replaces the existing media.</small>${b?.media_url?(b.media_type==="video"?`<video src="${esc(b.media_url)}" controls style="width:100%;max-height:220px"></video>`:`<img class="banner-preview" src="${esc(b.media_url)}">`):""}</div>
@@ -361,6 +361,14 @@ async function openBannerEditor(id=null){
    <div class="field"><label>Starts At (optional)</label><input name="starts_at" type="datetime-local" value="${b?.starts_at?new Date(b.starts_at).toISOString().slice(0,16):""}"></div>
    <div class="field"><label>Ends At (optional)</label><input name="ends_at" type="datetime-local" value="${b?.ends_at?new Date(b.ends_at).toISOString().slice(0,16):""}"></div>
   </form>`;
+  const productSearch=$("#bannerProductSearch"),productSelect=$("#bannerProductSelect");
+  productSearch?.addEventListener("input",()=>{
+   const q=productSearch.value.trim().toLowerCase();
+   [...productSelect.options].forEach((opt,i)=>{if(i===0){opt.hidden=false;return}opt.hidden=!!q&&!String(opt.dataset.search||opt.textContent.toLowerCase()).includes(q)});
+   const visible=[...productSelect.options].filter((opt,i)=>i>0&&!opt.hidden).length;
+   productSelect.size=Math.max(2,Math.min(7,visible+1));
+  });
+  productSelect?.addEventListener("change",()=>{const opt=productSelect.selectedOptions[0];if(opt&&opt.value)productSearch.value=opt.textContent.trim()});
   $("#modalFoot").innerHTML='<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveBanner()">Save Advertisement</button>';
   $("#modal").classList.add("show");
  }catch(e){toast("Could not open advertisement editor: "+e.message)}
