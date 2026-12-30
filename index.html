@@ -15,6 +15,22 @@ html,body{overflow-x:hidden;min-height:100%}.page{min-width:0}.hero{position:rel
 .bag-nav-icon{font-size:19px;line-height:1;display:inline-block;margin-bottom:1px}
 .product-sku{font-size:12px;color:var(--mut);letter-spacing:.4px;margin:4px 0 12px}.product-sku b{color:var(--g)}.detail-accordions{margin:18px 0;border-top:1px solid var(--line)}.detail-accordions details{border-bottom:1px solid var(--line);padding:13px 2px}.detail-accordions summary{cursor:pointer;font-weight:700;color:var(--g);list-style:none}.detail-accordions summary:after{content:"+";float:right}.detail-accordions details[open] summary:after{content:"−"}.detail-accordions details div{padding:10px 0 2px;color:var(--mut);line-height:1.7}@media(max-width:650px){.detail-accordions{margin-top:14px}}
 .hero-slide-video{width:100%;height:100%;object-fit:cover}.hero-slide{overflow:hidden}
+
+/* Compact floating TKR support controls */
+#tkrFloatingTools{position:fixed;right:12px;bottom:14px;z-index:9998;display:flex;align-items:center;gap:7px}
+#tkrSupportToggle,#tkrWhatsAppFloat{height:38px;border:0;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 11px;font:600 12px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 3px 14px #0002;cursor:pointer}
+#tkrSupportToggle{background:#123b31;color:#fff;white-space:nowrap}
+#tkrWhatsAppFloat{width:38px;padding:0;background:#168653;color:#fff;font-size:21px}
+#tkrSupportPanel{position:fixed;right:12px;bottom:61px;z-index:9999;width:min(320px,calc(100vw - 24px));max-height:min(440px,68vh);overflow:auto;background:#fff;color:#17232b;border:1px solid #dce4e9;border-radius:16px;box-shadow:0 12px 36px #0003;display:none}
+#tkrSupportPanel.open{display:block}
+.tkr-support-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:#123b31;color:#fff;border-radius:15px 15px 0 0}
+.tkr-support-head strong{font-size:14px}.tkr-support-close{border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.tkr-support-body{padding:13px}.tkr-support-body p{margin:0 0 10px;color:#5d6870;font-size:12px;line-height:1.5}
+.tkr-support-question{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 11px;border:1px solid #e1e7eb;border-radius:10px;background:#f7f9fa;color:#17232b;font-size:12px;cursor:pointer}
+.tkr-support-answer{display:none;margin-top:10px;padding:11px;border-radius:10px;background:#eef5f1;color:#244638;font-size:12px;line-height:1.55}
+.tkr-support-answer.show{display:block}
+@media(max-width:480px){#tkrFloatingTools{right:9px;bottom:10px;gap:6px}#tkrSupportToggle,#tkrWhatsAppFloat{height:34px}#tkrSupportToggle{padding:0 9px;font-size:11px}#tkrWhatsAppFloat{width:34px;font-size:19px}#tkrSupportPanel{right:9px;bottom:53px}}
+
 </style><style>.stock-available{color:#18794e;font-weight:700}.stock-out{color:#c62828;font-weight:800}.stock-note{margin:8px 0}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script><style id="tkr-receipt-payment-enhancements">
 .payment-method-choice{display:flex;align-items:center;gap:12px;border:1px solid #dce4e9;border-radius:13px;padding:12px;margin:8px 0;background:#fff}.payment-method-choice img,.payment-method-initial{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#f5f7f8;padding:5px}.payment-method-initial{display:grid;place-items:center;color:#123b31;font-weight:800}.payment-method-choice span:last-child{display:flex;flex-direction:column}.payment-method-choice small{color:#64748b}.payment-instructions{margin:8px 0}.receipt-actions{display:flex;gap:10px;justify-content:flex-end;margin:14px 0}.tkr-premium-receipt{max-width:820px;margin:20px auto;background:#fff;border:1px solid #dce4e9;border-radius:18px;overflow:hidden;box-shadow:0 16px 45px rgba(20,50,60,.09);padding:0;color:#17232b}.receipt-brand-header{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px 30px;background:linear-gradient(115deg,#123b31,#174f8a);color:#fff}.receipt-brand-mark{font-size:34px;font-weight:900;letter-spacing:3px}.receipt-brand-name{font-weight:800;letter-spacing:1px}.receipt-brand-header small{opacity:.8}.receipt-invoice-meta{text-align:right;display:grid;gap:6px}.receipt-confirmed{display:inline-block;background:#e8f7ef;color:#12633e;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800}.receipt-thankyou{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px 30px;background:linear-gradient(120deg,#fff8f0,#f2f7fb)}.receipt-kicker{color:#f47b20;font-size:10px;font-weight:800;letter-spacing:1px}.receipt-thankyou h2{margin:7px 0;color:#123b31}.receipt-thankyou p{margin:0;color:#64748b}.receipt-order-number{background:#fff;border:1px dashed #f47b20;border-radius:12px;padding:12px;min-width:145px;display:grid;gap:5px}.receipt-order-number small,.receipt-customer-grid small,.receipt-payment-card small{font-size:10px;color:#64748b;letter-spacing:.7px}.receipt-order-number b{color:#123b31}.receipt-customer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 30px}.receipt-customer-grid>div{display:grid;gap:5px}.receipt-section-title{margin:0 30px 10px;color:#174f8a;font-size:14px}.receipt-items-table{width:calc(100% - 60px);margin:0 30px;border-collapse:collapse}.receipt-items-table th{background:#f5f7f8;color:#123b31}.receipt-items-table th,.receipt-items-table td{padding:12px;border-bottom:1px solid #e8edf0;text-align:left}.receipt-items-table .right{text-align:right}.receipt-bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:22px 30px}.receipt-payment-card{background:#f4f8fb;border-radius:12px;padding:16px;display:grid;gap:6px;align-content:start}.receipt-totals .sumline{display:flex;justify-content:space-between;padding:6px 0}.receipt-totals .total{border-top:2px solid #f47b20;margin-top:8px;padding-top:12px;font-size:18px;color:#123b31}.receipt-footer{background:#123b31;color:#fff;text-align:center;padding:18px;display:grid;gap:5px}.receipt-footer small{opacity:.75}@media(max-width:600px){.receipt-brand-header,.receipt-thankyou{padding:18px;flex-direction:column;align-items:flex-start}.receipt-invoice-meta{text-align:left}.receipt-customer-grid,.receipt-bottom-grid{grid-template-columns:1fr;padding:18px}.receipt-items-table{width:calc(100% - 36px);margin:0 18px}.receipt-section-title{margin-left:18px}.receipt-order-number{width:100%}.receipt-actions{justify-content:stretch}.receipt-actions .btn{flex:1}}
 @media print{body *{visibility:hidden!important}.tkr-premium-receipt,.tkr-premium-receipt *{visibility:visible!important}.tkr-premium-receipt{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;border:0;border-radius:0}.no-print{display:none!important}@page{size:A4;margin:10mm}}
@@ -313,4 +329,38 @@ function route(){let h=location.hash||'#home',parts=h.slice(1).split('/'),p=part
  window.addEventListener('scroll',hideMenu,{passive:true});
 })();
 window.addEventListener('hashchange',route);init().then(route);
-</script></body></html>
+</script>
+<div id="tkrFloatingTools" aria-label="TKR quick support">
+  <button id="tkrSupportToggle" type="button" aria-expanded="false" aria-controls="tkrSupportPanel"><span aria-hidden="true">✦</span> TKR Support</button>
+  <a id="tkrWhatsAppFloat" href="https://wa.me/8801349826900?text=Assalamu%20Alaikum%2C%20I%20need%20help%20from%20TKR." target="_blank" rel="noopener" aria-label="Chat with TKR on WhatsApp" title="WhatsApp TKR">◉</a>
+</div>
+<section id="tkrSupportPanel" role="dialog" aria-label="TKR Support" aria-modal="false">
+  <div class="tkr-support-head"><strong>✦ TKR Customer Support</strong><button class="tkr-support-close" id="tkrSupportClose" type="button" aria-label="Close support">×</button></div>
+  <div class="tkr-support-body"><p>আসসালামু আলাইকুম! TKR সম্পর্কে কী জানতে চান?</p>
+    <button class="tkr-support-question" type="button" data-tkr-faq="price">পণ্যের দাম ও বিস্তারিত কীভাবে দেখব?</button>
+    <button class="tkr-support-question" type="button" data-tkr-faq="delivery">ডেলিভারি চার্জ কত?</button>
+    <button class="tkr-support-question" type="button" data-tkr-faq="order">কীভাবে অর্ডার করব?</button>
+    <button class="tkr-support-question" type="button" data-tkr-faq="tracking">অর্ডার ট্র্যাক করব কীভাবে?</button>
+    <button class="tkr-support-question" type="button" data-tkr-faq="human">কাস্টমার কেয়ারের সঙ্গে কথা বলতে চাই</button>
+    <div class="tkr-support-answer" id="tkrSupportAnswer" aria-live="polite"></div>
+  </div>
+</section>
+<script>
+(()=>{
+ const panel=document.getElementById('tkrSupportPanel'),toggle=document.getElementById('tkrSupportToggle'),close=document.getElementById('tkrSupportClose'),answer=document.getElementById('tkrSupportAnswer');
+ if(!panel||!toggle)return;
+ const answers={
+  price:'পছন্দের পণ্যে চাপ দিন। সেখানে ছবি, দাম, সাইজ/ভ্যারিয়েন্ট ও বিস্তারিত দেখতে পারবেন।',
+  delivery:'ঢাকার ভিতরে ডেলিভারি চার্জ ৳৮০ এবং ঢাকার বাইরে ৳১৩০। চেকআউটে চার্জ নিশ্চিত করে দেখানো হবে।',
+  order:'পণ্য পছন্দ করে সাইজ/ভ্যারিয়েন্ট নির্বাচন করুন, Add to Bag চাপুন এবং Checkout থেকে আপনার নাম, ফোন ও ঠিকানা দিয়ে অর্ডার সম্পন্ন করুন।',
+  tracking:'ওয়েবসাইটের Track Order অপশন থেকে অর্ডার নম্বর ও প্রয়োজনীয় তথ্য দিয়ে অর্ডারের অবস্থা দেখতে পারবেন।',
+  human:'সরাসরি TKR কাস্টমার কেয়ারে WhatsApp করুন অথবা কল করুন: 01623851172।'
+ };
+ function setOpen(open){panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));}
+ toggle.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));
+ close.addEventListener('click',()=>setOpen(false));
+ panel.querySelectorAll('[data-tkr-faq]').forEach(btn=>btn.addEventListener('click',()=>{answer.textContent=answers[btn.dataset.tkrFaq]||'আরও সহায়তার জন্য TKR Support-এ যোগাযোগ করুন।';answer.classList.add('show');}));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+})();
+</script>
+</body></html>
