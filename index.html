@@ -337,30 +337,33 @@ window.addEventListener('hashchange',route);init().then(route);
 <section id="tkrSupportPanel" role="dialog" aria-label="TKR Support" aria-modal="false">
   <div class="tkr-support-head"><strong>✦ TKR Customer Support</strong><button class="tkr-support-close" id="tkrSupportClose" type="button" aria-label="Close support">×</button></div>
   <div class="tkr-support-body"><p>আসসালামু আলাইকুম! TKR সম্পর্কে কী জানতে চান?</p>
-    <button class="tkr-support-question" type="button" data-tkr-faq="price">পণ্যের দাম ও বিস্তারিত কীভাবে দেখব?</button>
-    <button class="tkr-support-question" type="button" data-tkr-faq="delivery">ডেলিভারি চার্জ কত?</button>
-    <button class="tkr-support-question" type="button" data-tkr-faq="order">কীভাবে অর্ডার করব?</button>
-    <button class="tkr-support-question" type="button" data-tkr-faq="tracking">অর্ডার ট্র্যাক করব কীভাবে?</button>
-    <button class="tkr-support-question" type="button" data-tkr-faq="human">কাস্টমার কেয়ারের সঙ্গে কথা বলতে চাই</button>
+    <div id="tkrSupportQuestions"><p>প্রশ্নগুলো লোড হচ্ছে…</p></div>
     <div class="tkr-support-answer" id="tkrSupportAnswer" aria-live="polite"></div>
   </div>
 </section>
 <script>
 (()=>{
- const panel=document.getElementById('tkrSupportPanel'),toggle=document.getElementById('tkrSupportToggle'),close=document.getElementById('tkrSupportClose'),answer=document.getElementById('tkrSupportAnswer');
+ const panel=document.getElementById('tkrSupportPanel'),toggle=document.getElementById('tkrSupportToggle'),close=document.getElementById('tkrSupportClose'),answer=document.getElementById('tkrSupportAnswer'),list=document.getElementById('tkrSupportQuestions');
  if(!panel||!toggle)return;
- const answers={
-  price:'পছন্দের পণ্যে চাপ দিন। সেখানে ছবি, দাম, সাইজ/ভ্যারিয়েন্ট ও বিস্তারিত দেখতে পারবেন।',
-  delivery:'ঢাকার ভিতরে ডেলিভারি চার্জ ৳৮০ এবং ঢাকার বাইরে ৳১৩০। চেকআউটে চার্জ নিশ্চিত করে দেখানো হবে।',
-  order:'পণ্য পছন্দ করে সাইজ/ভ্যারিয়েন্ট নির্বাচন করুন, Add to Bag চাপুন এবং Checkout থেকে আপনার নাম, ফোন ও ঠিকানা দিয়ে অর্ডার সম্পন্ন করুন।',
-  tracking:'ওয়েবসাইটের Track Order অপশন থেকে অর্ডার নম্বর ও প্রয়োজনীয় তথ্য দিয়ে অর্ডারের অবস্থা দেখতে পারবেন।',
-  human:'সরাসরি TKR কাস্টমার কেয়ারে WhatsApp করুন অথবা কল করুন: 01623851172।'
- };
+ function safeText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function showRows(rows){
+   list.innerHTML=rows.length?rows.map((f,i)=>`<button class="tkr-support-question" type="button" data-tkr-faq-index="${i}">${safeText(f.question)}</button>`).join(''):'<p>এই মুহূর্তে কোনো প্রশ্ন যোগ করা হয়নি। WhatsApp-এ TKR Support-এর সঙ্গে যোগাযোগ করুন।</p>';
+   list.querySelectorAll('[data-tkr-faq-index]').forEach((btn,i)=>btn.addEventListener('click',()=>{answer.textContent=rows[i].answer;answer.classList.add('show');}));
+ }
+ async function loadFaqs(){
+   try{
+     if(!window.supabase||!window.supabase.createClient)throw new Error('Supabase client unavailable');
+     const client=window.supabase.createClient("https://sifxuupldjriaedqztmd.supabase.co","sb_publishable_rXBA5gz8i9rb2xgrrpwz0A_cJG5Ubf6");
+     const {data,error}=await client.from('tkr_support_faqs').select('question,answer').eq('is_active',true).order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+     if(error)throw error;
+     showRows(data||[]);
+   }catch(e){list.innerHTML='<p>Support FAQ এখন লোড করা যাচ্ছে না। অনুগ্রহ করে WhatsApp-এ যোগাযোগ করুন।</p>';console.warn('TKR FAQ load:',e.message);}
+ }
  function setOpen(open){panel.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));}
  toggle.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));
  close.addEventListener('click',()=>setOpen(false));
- panel.querySelectorAll('[data-tkr-faq]').forEach(btn=>btn.addEventListener('click',()=>{answer.textContent=answers[btn.dataset.tkrFaq]||'আরও সহায়তার জন্য TKR Support-এ যোগাযোগ করুন।';answer.classList.add('show');}));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+ loadFaqs();
 })();
 </script>
 </body></html>
