@@ -65,9 +65,35 @@ c.innerHTML=head("AI & Social Media Center","TKR-এর social profile, WhatsApp
 <section class="card"><h3>TikTok</h3><div class="field"><label>Profile URL</label><input id="tkrSocialTt" value="${esc(saved.tiktok||'')}" placeholder="https://tiktok.com/@your-profile"></div></section>
 <section class="card"><h3>AI Customer Support</h3><span class="badge">Not connected</span><p>AI দিয়ে product, stock বা order status উত্তর দিতে Supabase-ভিত্তিক secure backend এবং AI API connection লাগবে। এই UI নিজে থেকে AI reply পাঠায় না।</p></section>
 <section class="card"><h3>Meta Inbox & Automated Replies</h3><span class="badge">Manage in Meta Business Suite</span><p>Instant Reply, Away Message ও FAQ বর্তমানে Meta Business Suite থেকে পরিচালনা করুন। API permissions ছাড়া এখান থেকে Messenger/Instagram DM পাঠানো যাবে না।</p><a class="btn" href="https://business.facebook.com/latest/inbox" target="_blank" rel="noopener">Open Meta Inbox ↗</a></section>
-<section class="card"><h3>FAQ Management</h3><p>Customer FAQ-গুলো Meta Business Suite-এর Automations / FAQs অংশে আপডেট করুন। Website FAQ এবং social DM FAQ আলাদা configuration।</p><a class="btn" href="https://business.facebook.com/latest/automations" target="_blank" rel="noopener">Open Automations ↗</a></section>
+<section class="card" style="grid-column:1/-1"><h3>Website TKR Support — FAQ Manager</h3><p class="muted">এখানে প্রশ্ন ও উত্তর যোগ, সম্পাদনা, মুছে ফেলা এবং চালু/বন্ধ করতে পারবেন। পরিবর্তনগুলো Supabase-এ সংরক্ষিত হবে এবং ওয়েবসাইটের TKR Support-এ দেখাবে।</p><div id="tkrFaqManager"><p class="muted">FAQ লোড হচ্ছে…</p></div></section>
+<section class="card"><h3>Meta Inbox FAQs</h3><p class="muted">Facebook Messenger ও Instagram DM-এর আলাদা FAQ/Automation পরিচালনা করতে Meta Business Suite ব্যবহার করুন।</p><a class="btn" href="https://business.facebook.com/latest/automations" target="_blank" rel="noopener">Open Meta Automations ↗</a></section>
 </div><div class="card" style="margin-top:14px"><h3>Connection Checklist</h3><ul><li>WhatsApp click-to-chat: website থেকে customer chat শুরু করতে পারবে।</li><li>Facebook / Instagram / TikTok profile URL: নিচের Save Settings দিয়ে সংরক্ষণ করুন।</li><li>Automatic DM, AI reply, order lookup ও stock-aware response: secure API/backend setup বাকি।</li></ul><button class="btn primary" onclick="tkrSaveSocial()">Save All Social Settings</button><p class="muted" id="tkrSocialSavedNote"></p></div>`;
 window.tkrSaveSocial=function(){const v={whatsapp:$("#tkrSocialWa")?.value.trim()||"",facebook:$("#tkrSocialFb")?.value.trim()||"",instagram:$("#tkrSocialIg")?.value.trim()||"",tiktok:$("#tkrSocialTt")?.value.trim()||""};localStorage.setItem("tkr_social_settings",JSON.stringify(v));const n=v.whatsapp.replace(/\D/g,"");if($("#tkrWaTest")&&n)$("#tkrWaTest").href="https://wa.me/"+(n.startsWith("880")?n:n.startsWith("0")?"88"+n:n);$("#tkrSocialSavedNote").textContent="Settings saved in this browser.";toast("Social settings saved on this device.")};
+window.tkrFaqLoad=async function(){
+ const host=$("#tkrFaqManager");if(!host)return;
+ host.innerHTML='<p class="muted">FAQ লোড হচ্ছে…</p>';
+ const {data,error}=await db.from("tkr_support_faqs").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+ if(error){host.innerHTML='<div class="notice warn">FAQ টেবিল পাওয়া যাচ্ছে না। আগে দেওয়া SQL migration Supabase SQL Editor-এ চালাতে হবে। বিস্তারিত: '+esc(error.message)+'</div>';return}
+ const rows=data||[];
+ host.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0"><b>মোট প্রশ্ন: ${rows.length}</b><button class="btn primary" onclick="tkrFaqEdit()">＋ Add New Question</button></div>
+ ${rows.length?rows.map(f=>`<div class="card" style="padding:12px;margin:9px 0"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b>${esc(f.question)}</b><p class="muted" style="margin:6px 0">${esc(f.answer)}</p><span class="badge">${f.is_active?'Active on website':'Inactive'}</span></div><div class="actions"><button class="btn" onclick="tkrFaqEdit('${f.id}')">Edit</button><button class="btn" onclick="tkrFaqToggle('${f.id}',${!f.is_active})">${f.is_active?'Deactivate':'Activate'}</button><button class="btn danger" onclick="tkrFaqDelete('${f.id}')">Delete</button></div></div></div>`).join(""):'<p class="muted">এখনো কোনো প্রশ্ন নেই। Add New Question চাপুন।'}</p>`;
+};
+window.tkrFaqEdit=async function(id){
+ let f=null;if(id){const {data,error}=await db.from("tkr_support_faqs").select("*").eq("id",id).single();if(error){toast(error.message);return}f=data}
+ openModal(f?'Edit Support FAQ':'Add Support FAQ',`<div class="field"><label>Question</label><input id="tkrFaqQuestion" maxlength="300" value="${esc(f?.question||'')}" placeholder="কাস্টমারের প্রশ্ন লিখুন"></div><div class="field"><label>Answer</label><textarea id="tkrFaqAnswer" rows="5" maxlength="3000" placeholder="উত্তর লিখুন">${esc(f?.answer||'')}</textarea></div><div class="field"><label>Display order</label><input id="tkrFaqOrder" type="number" min="0" value="${Number(f?.sort_order??0)}"></div><label style="display:flex;gap:8px;align-items:center"><input id="tkrFaqActive" type="checkbox" ${f?.is_active===false?'':'checked'}> Show on website</label>`);
+ $("#modalFoot").innerHTML='<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="tkrFaqSave(\''+(id||'')+'\')">Save FAQ</button>';
+};
+window.tkrFaqSave=async function(id){
+ const question=$("#tkrFaqQuestion")?.value.trim()||"",answer=$("#tkrFaqAnswer")?.value.trim()||"",sort_order=Number($("#tkrFaqOrder")?.value||0),is_active=!!$("#tkrFaqActive")?.checked;
+ if(!question||!answer){toast("প্রশ্ন ও উত্তর দুটোই লিখুন।");return}
+ const payload={question,answer,sort_order,is_active,updated_at:new Date().toISOString()};
+ const result=id?await db.from("tkr_support_faqs").update(payload).eq("id",id):await db.from("tkr_support_faqs").insert(payload);
+ if(result.error){toast("Save failed: "+result.error.message);return}
+ closeModal();toast("FAQ saved successfully.");await tkrFaqLoad();
+};
+window.tkrFaqToggle=async function(id,is_active){const {error}=await db.from("tkr_support_faqs").update({is_active,updated_at:new Date().toISOString()}).eq("id",id);if(error){toast(error.message);return}await tkrFaqLoad();};
+window.tkrFaqDelete=async function(id){if(!confirm("এই প্রশ্নটি স্থায়ীভাবে মুছে ফেলবেন?"))return;const {error}=await db.from("tkr_support_faqs").delete().eq("id",id);if(error){toast(error.message);return}toast("FAQ deleted.");await tkrFaqLoad();};
+tkrFaqLoad();
 return;
 }
 if(page==="guide"){
